@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does this task pay with an AI agent? | Built to Delegate</title>
+<meta name="description" content="Put in one task somebody does every month and see what it costs by hand, what it costs with an AI agent, and how many a month it takes to be worth starting.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://arthurfarache.github.io/book/calculator.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='19' cy='13' r='12' fill='%232FB6BA'/%3E%3Ccircle cx='8' cy='23' r='7' fill='%23EE4827'/%3E%3C/svg%3E">
+<meta property="og:title" content="Does this task pay with an AI agent?">
+<meta property="og:description" content="Put in one task somebody does every month and see what it costs by hand and with an agent.">
+<meta property="og:url" content="https://arthurfarache.github.io/book/calculator.html">
+<meta property="og:image" content="https://arthurfarache.github.io/book/card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--paper:#F3EFE5;--ink:#151519;--teal:#2FB6BA;--deep:#15676E;--red:#EE4827;--brick:#B32D10;--line:#CFC8B8;--soft:#FBF9F3;--mute:#56534B}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 22px 60px}
+header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px;font:600 13px/1.4 Futura,"Avenir Next",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+header a{color:inherit;text-decoration:none}
+h1{font:700 clamp(38px,6.4vw,66px)/1.02 "Bodoni 72","Bodoni Moda","Bodoni MT",Didot,Georgia,serif;letter-spacing:-.01em;margin:34px 0 14px;max-width:15ch}
+h2{font:700 27px/1.15 "Bodoni 72","Bodoni Moda","Bodoni MT",Didot,Georgia,serif;margin:0 0 12px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:inherit;text-underline-offset:3px}
+.lead{font-size:19px}
+section{margin-top:38px}
+ol.first{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+ol.first li{border-top:3px solid var(--deep);padding-top:10px}
+ol.first b{display:block;margin-bottom:4px}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:34px;align-items:start}
+form{background:var(--soft);border:1px solid var(--line);padding:22px 22px 10px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:4px 14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.f:first-of-type{border-top:0}
+.f label{font-weight:600;line-height:1.3}
+.f small{grid-column:1/-1;color:var(--mute);font-size:14px;line-height:1.4}
+.in{display:flex;align-items:center;gap:6px}
+.in span{color:var(--mute)}
+input{width:100%;font:600 19px/1 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:3px;padding:9px 8px;text-align:right}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input[aria-invalid=true]{border-color:var(--brick);background:#FFF1EC}
+button{font:600 15px/1 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:3px;padding:11px 14px;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+.verdict{font:700 clamp(25px,3vw,32px)/1.16 "Bodoni 72","Bodoni Moda","Bodoni MT",Didot,Georgia,serif;margin:0 0 10px}
+.bars{margin:20px 0 8px}
+.bar{margin-bottom:14px}
+.bar .top{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.bar .top span:last-child{white-space:nowrap}
+.track{height:34px;margin-top:5px;display:flex;background:transparent}
+.seg{height:100%;min-width:0;border-right:2px solid var(--paper)}
+.seg:last-child{border-right:0}
+.s0{background:var(--red)}.s1{background:var(--deep)}.s2{background:var(--teal)}.s3{background:#8CCFCF}.s4{background:var(--ink)}.s5{background:#A8A191}
+.key{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 18px;font-size:14.5px}
+.key li{display:flex;gap:8px;align-items:baseline}
+.key i{flex:none;width:11px;height:11px;transform:translateY(1px)}
+.key b{margin-left:auto;font-weight:600;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;border-bottom:2px solid var(--ink);font-size:14px}
+td.n,th.n{text-align:right;padding-right:0;white-space:nowrap}
+.page{background:#fff;border:1px solid var(--line);border-left:6px solid var(--red);padding:18px 20px;max-width:72ch}
+.page p{margin:0 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+footer{margin-top:46px;border-top:2px solid var(--ink);padding-top:14px;font-size:15px;color:var(--mute)}
+footer p{max-width:80ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:820px){.sum,.two,ol.first{grid-template-columns:minmax(0,1fr)}.sum{gap:26px}}
+@media (max-width:460px){.key{grid-template-columns:1fr}form{padding:14px 14px 6px}}
+@media print{body{background:#fff;font-size:11pt}.noprint,button{display:none}.wrap{padding:0}form{border:0;padding:0;background:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="index.html">Built to Delegate</a><span>Arthur Farache</span></header>
+<main>
+<h1>Does this task pay with an AI agent?</h1>
+<p class="lead">Take one task somebody does every month and put your own numbers in the boxes. They start out with the example from chapter 22 of <i>Built to Delegate</i>, a company of eight that checks 120 invoices a month against the signed contracts. The company and its numbers are made up, so change every box you can.</p>
+
+<section aria-labelledby="h-first">
+<h2 id="h-first">Ask these three before you do the math</h2>
+<ol class="first">
+<li><b>Would anybody miss it?</b>If you stopped doing the task, would somebody lose something they need to make a decision? If nobody would, skip it once and see who asks. Keep any check on payments or on rare mistakes.</li>
+<li><b>Can you write the whole rule down?</b>If you can, a setting in a program you already pay for may do the task for good, and nobody has to read what it did.</li>
+<li><b>What would one mistake cost?</b>If one could break a contract or a law, ask your lawyer before you try an agent. If one would cost more than you’d save in a year, keep the task with a person.</li>
+</ol>
+</section>
+
+<section aria-labelledby="h-sum">
+<h2 id="h-sum">The math for one month</h2>
+<div class="sum">
+<form id="f" novalidate onsubmit="return false">
+<div class="f"><label for="n">How many come in each month</label><div class="in"><input id="n" inputmode="numeric" type="number" min="1" max="100000" step="1" value="120"></div><small>Invoices, emails, orders, quotes. Count one kind of task only.</small></div>
+<div class="f"><label for="hand">Minutes to do one by hand</label><div class="in"><input id="hand" inputmode="decimal" type="number" min="0.1" max="600" step="0.5" value="8"></div></div>
+<div class="f"><label for="rate">What an hour of that person’s time costs you</label><div class="in"><span>$</span><input id="rate" inputmode="decimal" type="number" min="1" max="2000" step="1" value="30"></div><small>The wage with payroll taxes and benefits on top. For your own hour, what you’d pay somebody else to do it.</small></div>
+<div class="f"><label for="read">Minutes to read what the agent hands back</label><div class="in"><input id="read" inputmode="decimal" type="number" min="0" max="600" step="0.5" value="3"></div><small>Time ten of them. The book’s three minutes is a guess.</small></div>
+<div class="f"><label for="back">Redone by hand: one in every</label><div class="in"><input id="back" inputmode="numeric" type="number" min="1" max="1000" step="1" value="8"></div><small>For the first month put 4 or lower.</small></div>
+<div class="f"><label for="care">Hours of upkeep a month</label><div class="in"><input id="care" inputmode="decimal" type="number" min="0" max="500" step="0.5" value="2"></div><small>One day a month doing the task by hand, reading back the reasons your people wrote down, slipping in two wrong ones to see if they’re caught.</small></div>
+<div class="f"><label for="plan">What the AI company charges a month</label><div class="in"><span>$</span><input id="plan" inputmode="decimal" type="number" min="0" max="100000" step="1" value="20"></div><small>If you pay by use, put last month’s whole bill for this task.</small></div>
+<div class="f"><label for="setup">Hours to set it up, once</label><div class="in"><input id="setup" inputmode="decimal" type="number" min="0" max="5000" step="1" value="20"></div><small>Talking to the people who do the task, writing the rule, testing on thirty pieces of old work. They’re spread over twelve months.</small></div>
+<p style="margin:12px 0" class="noprint"><button type="button" id="reset">Put the book’s example back</button></p>
+</form>
+
+<div id="out" aria-live="polite">
+<p class="verdict" id="verdict"></p>
+<p id="why"></p>
+<div class="bars">
+<div class="bar"><div class="top"><span>By hand</span><span id="h-total"></span></div><div class="track" id="t-hand"></div></div>
+<div class="bar"><div class="top"><span>With the agent</span><span id="a-total"></span></div><div class="track" id="t-agent"></div></div>
+</div>
+<ul class="key" id="key"></ul>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="h-moves">
+<h2 id="h-moves">How many a month it takes</h2>
+<p id="even"></p>
+<table>
+<thead><tr><th scope="col">If this changes</th><th scope="col" class="n">Each one saves</th><th scope="col" class="n">To start</th><th scope="col" class="n">To go on</th></tr></thead>
+<tbody id="moves"></tbody>
+</table>
+</section>
+
+<section class="two" aria-label="What to write down and what the math leaves out">
+<div>
+<h2>Write this down before the first real one</h2>
+<div class="page"><p id="line"></p><button type="button" id="copy" class="noprint">Copy it</button> <span id="copied" role="status"></span></div>
+</div>
+<div>
+<h2>What the math leaves out</h2>
+<p>There’s no row for a mistake that gets out. Figure out what one would cost you, in money and with the customer, and compare it with what the agent saves in a year.</p>
+<p>The hours that come back are worth the money only if somebody uses them. Name the work that’s waiting before you count them.</p>
+</div>
+</section>
+</main>
+<footer>
+<p>Nothing you type here leaves this page. It keeps no record and has no tracking.</p>
+<p>This is the math from <a href="index.html">Built to Delegate: 11 Frameworks to Run a Company with AI Agents</a>, by Arthur Farache. How the costs go into your books is a question for your accountant.</p>
+</footer>
+</div>
+<script>
+/*CALC-START*/
+function calc(v){
+  var each=v.hand/60*v.rate, read=v.read/60*v.rate, again=v.hand/60*v.rate/v.back;
+  var care=v.care*v.rate, setup=v.setup*v.rate/12;
+  var leaves=each-read-again;
+  var byHand=v.n*each, readAll=v.n*read, againAll=v.n*again;
+  var agent=readAll+againAll+care+v.plan+setup, running=agent-setup;
+  var up=function(x){return Math.ceil(x-1e-9)};
+  return {each:each,leaves:leaves,byHand:byHand,readAll:readAll,againAll:againAll,care:care,plan:v.plan,setup:setup,
+    agent:agent,running:running,diff:byHand-agent,diffGo:byHand-running,perAgent:agent/v.n,
+    start:leaves>1e-9?up((care+v.plan+setup)/leaves):null, go:leaves>1e-9?up((care+v.plan)/leaves):null,
+    hoursBack:v.n*v.hand/60-(v.n*v.read/60+v.n*v.hand/60/v.back+v.care)};
+}
+/*CALC-END*/
+(function(){
+var ids=['n','hand','rate','read','back','care','plan','setup'],def={},$=function(i){return document.getElementById(i)};
+ids.forEach(function(i){def[i]=$(i).value});
+var last=null;
+function money(x){var r=Math.round(x);return (r<0?'-$':'$')+Math.abs(r).toLocaleString('en-US')}
+function cents(x){return '$'+x.toFixed(2)}
+function num(x){return x.toLocaleString('en-US')}
+function hrs(x){var r=Math.round(x*10)/10;return num(r)+(r===1?' hour':' hours')}
+function seg(el,parts,max){el.textContent='';parts.forEach(function(p){if(p.v<=0)return;var d=document.createElement('div');d.className='seg '+p.c;d.style.width=(p.v/max*100)+'%';d.title=p.t+': '+money(p.v);el.appendChild(d)})}
+function read(){var v={},ok=true;ids.forEach(function(i){var e=$(i),x=parseFloat(e.value),bad=!(x>=parseFloat(e.min)&&x<=parseFloat(e.max));e.setAttribute('aria-invalid',bad);if(bad)ok=false;v[i]=x});return ok?v:null}
+function draw(){
+  var v=read();
+  if(!v){$('verdict').textContent='One of the boxes needs a number.';$('why').textContent='It’s the one with the red edge. The rest of the page still shows your last numbers.';return}
+  var r=calc(v),d=Math.round(r.diff),g=Math.round(r.diffGo);last=r;
+  var none=r.leaves<=1e-9,t,w;
+  if(none){t='No number of them will make this pay.';w='Reading what the agent hands back and redoing some of it takes as long as doing the task by hand. Keep it with a person, or find a way to read less without letting mistakes through.'}
+  else if(d>0){t='With the agent you’d be '+money(d)+' a month ahead, setup counted.';
+    w=(r.plan>0?'The only new bill is '+money(r.plan)+'. ':'')+(r.hoursBack>0?'The gain is '+hrs(r.hoursBack)+' a month that somebody gets back.':'')}
+  else if(d===0){t='It’s a tie, setup counted.';w='If you haven’t started, keep doing it by hand. Once the setup is paid for, the agent would cost you '+money(g)+' a month less than doing the task by hand.'}
+  else if(g>0){t='You’d be '+money(-d)+' a month behind until the setup is paid for.';w='If the setup is already done, keep the agent. Leaving those hours out, it costs '+money(g)+' a month less than doing the task by hand. If you haven’t started, don’t start for the money.'}
+  else {t='You’d be '+money(-d)+' a month behind. Keep it by hand.';w='Too few come in to cover the costs that stay the same every month. Look for a fixed rule in a program you already have before you look at an agent again.'}
+  $('verdict').textContent=t;$('why').textContent=w;
+  $('h-total').textContent=money(r.byHand)+' a month, '+cents(r.each)+' each';
+  $('a-total').textContent=money(r.agent)+' a month, '+cents(r.perAgent)+' each';
+  var max=Math.max(r.byHand,r.agent);
+  var A=[{c:'s1',t:'Reading what it hands back',v:r.readAll},{c:'s2',t:'Redoing some by hand',v:r.againAll},{c:'s3',t:'Upkeep',v:r.care},{c:'s4',t:'The AI company',v:r.plan},{c:'s5',t:'Setup, one month’s share',v:r.setup}];
+  seg($('t-hand'),[{c:'s0',t:'By hand',v:r.byHand}],max);seg($('t-agent'),A,max);
+  var k=$('key');k.textContent='';A.forEach(function(p){var li=document.createElement('li'),i=document.createElement('i'),s=document.createElement('span'),b=document.createElement('b');i.className=p.c;s.textContent=p.t;b.textContent=money(p.v);li.appendChild(i);li.appendChild(s);li.appendChild(b);k.appendChild(li)});
+  $('even').textContent=none?'Each one you hand to the agent saves you nothing, so no number of them pays for the rest.':'It takes '+num(r.start)+' a month to be worth starting. Once the setup is done, it takes '+num(r.go)+' a month to be worth keeping. You put in '+num(v.n)+'.';
+  var tb=$('moves');tb.textContent='';
+  [['As you have it',{}],['Twice as many redone by hand',{back:Math.max(v.back/2,1)}],['Two more minutes to read each one',{read:v.read+2}],['Four more minutes to read each one',{read:v.read+4}]].forEach(function(row){
+    var q={};ids.forEach(function(i){q[i]=v[i]});for(var a in row[1])q[a]=row[1][a];var x=calc(q),no=x.leaves<=1e-9;
+    var tr=document.createElement('tr');[row[0],no?'$0':cents(x.leaves),no?'Never':num(x.start),no?'Never':num(x.go)].forEach(function(s,i){var c=document.createElement(i?'td':'th');if(i)c.className='n';else c.scope='row';c.textContent=s;tr.appendChild(c)});tb.appendChild(tr)});
+  var L=$('line');L.textContent='';var b=document.createElement('b');b.textContent='Take it away if ';L.appendChild(b);
+  L.appendChild(document.createTextNode('a wrong one gets out, even once. Or if, two months running, one costs more with the agent than the '+cents(r.each)+' it costs by hand, not counting the hours of setup.'+(none?'':' Or if, two months running, fewer than '+num(r.go)+' come in.')));
+  $('copied').textContent='';
+}
+ids.forEach(function(i){$(i).addEventListener('input',draw)});
+$('reset').addEventListener('click',function(){ids.forEach(function(i){$(i).value=def[i]});draw()});
+$('copy').addEventListener('click',function(){var s=$('line').textContent;function ok(){$('copied').textContent='Copied.'}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(ok,function(){$('copied').textContent='Select the text and copy it.'})}
+  else{var r=document.createRange();r.selectNodeContents($('line'));var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy');ok()}catch(e){$('copied').textContent='Select the text and copy it.'}}});
+draw();
+})();
+</script>
+</body>
+</html>
