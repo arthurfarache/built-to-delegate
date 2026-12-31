@@ -26,7 +26,7 @@ h1,h2{font-family:"Bodoni 72","Bodoni Moda","Bodoni MT",Didot,Georgia,serif;font
 h1{font-size:clamp(38px,5.4vw,62px);line-height:1.04}
 h2{font-size:clamp(28px,3.4vw,38px);line-height:1.12;margin-bottom:16px;max-width:26ch}
 h1,h2{text-wrap:balance}
-p{margin:0 0 16px;max-width:64ch}
+p{margin:0 0 16px;max-width:64ch;text-wrap:pretty}
 .hero{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:48px;align-items:center;padding:44px 0 12px}
 .hero img{width:100%;height:auto;max-width:380px;justify-self:end;display:block;box-shadow:0 1px 2px rgba(0,0,0,.25),0 14px 34px rgba(21,21,25,.18)}
 .hero p{margin-top:20px;font-size:20px}
@@ -71,8 +71,8 @@ footer{margin-top:64px;border-top:2px solid var(--ink);padding-top:14px;font-siz
 <div class="hero">
 <div>
 <h1>I had eighteen AI agents, and they all reported to me.</h1>
-<p>Early in 2026 I set them up the way I’d organize people, by company and then by department. The technology gave me the agents, and what I knew about running a company told me where to put them. Neither one said who checks the work or who can stop it. At one point they were costing me $10,000 a month.</p>
-<p style="margin-top:0">The people who study companies and the people who build this technology hardly ever talk to each other. The rest of us have companies to run. So I put AI to work finding out how others organize people and agents in the same company, from Anthropic to startups almost nobody has heard of. This book is what came back.</p>
+<p>Early in 2026 I put them in WhatsApp groups, first by company and then by department, the way you’d arrange people. I hadn’t set a spending limit, and at one point they were costing me $10,000 a month. Another cost wasn’t on the bill. I was reading the work of all eighteen, and it wore me out.</p>
+<p style="margin-top:0">There’s plenty written about how to build an agent, and plenty about how to organize a company. I rarely saw those two conversations meet. So I had AI go through what’s been published about companies using agents, from Anthropic to startups almost nobody’s heard of. I wanted to know who hands out the work, who checks it and who can stop it. This book is what I found.</p>
 <div class="btns"><a class="btn k" href="#amazon">On Amazon in January</a><a class="btn" href="calculator.html">See if one task would pay</a></div>
 </div>
 <img src="cover.jpg" width="750" height="1200" alt="The cover of Built to Delegate: 11 Frameworks to Run a Company with AI Agents, by Arthur Farache">
@@ -80,61 +80,63 @@ footer{margin-top:64px;border-top:2px solid var(--ink);padding-top:14px;font-siz
 
 <section aria-labelledby="q">
 <h2 id="q">The same four questions, eleven times</h2>
-<p>A chatbot answers you. An agent is the same kind of AI connected to your inbox, your calendar or your billing system, so it can do the task itself. A framework is one way to divide the work between agents and people. The book takes eleven of them and asks each one this.</p>
+<p>An agent is an AI program that can use things like your inbox, your calendar or your billing system to do a task you give it. For some of the tasks in the book, a chatbot with nothing connected will do. A framework spells out how people and agents divide up the work, who checks what, which records they go by and who can stop the work while there’s still time. The book puts the same four questions to each of the eleven.</p>
 <ul class="q" style="margin-top:26px">
 <li>Who does which part, and who checks it?</li>
 <li>What does it cost, with your people’s time counted?</li>
 <li>Where would a mistake hurt the most?</li>
-<li>When are you better off leaving it alone?</li>
+<li>When are you better off leaving things as they are?</li>
 </ul>
 </section>
 
 <section aria-labelledby="r">
 <h2 id="r">How far along each one is</h2>
-<p>These are my ratings for the smallest size of each one, as of December 2026.</p>
+<p>These are my ratings, as of December 2026, for the smallest way to start with each one. The four rated ready with no condition have something in common. What you add is a record that somebody on staff keeps up to date.</p>
 <table>
-<thead><tr><th scope="col">Framework</th><th scope="col">When you’d want it</th><th scope="col">Smallest size</th></tr></thead>
+<thead><tr><th scope="col">Framework</th><th scope="col">When you’d want it</th><th scope="col">Where I’d start</th></tr></thead>
 <tbody>
-<tr><th scope="row">The Newsroom and the Brain</th><td>You correct a mistake today and an agent makes it again tomorrow.</td><td><span class="r">Ready</span></td></tr>
-<tr><th scope="row">The Boardroom and the Heartbeat</th><td>Two agents pick up the same task, and nothing stops the bill.</td><td><span class="r">Ready</span></td></tr>
-<tr><th scope="row">The Gated Community</th><td>The facts change while the agent’s work waits for your approval.</td><td><span class="r">Ready</span><small>An agent that acts on outside mail needs the next size up, a controlled pilot</small></td></tr>
-<tr><th scope="row">The Lab That Learns from Cash</th><td>The agent’s work gets worse without anybody noticing, or brings more clicks and no more sales.</td><td><span class="r">Ready</span><small>For checking results</small></td></tr>
-<tr><th scope="row">The Factory and the Assembly Line</th><td>An agent changes a program your company runs on.</td><td><span class="r c">Ready, with a condition</span><small>Somebody on staff reads code. If nobody does, experimental</small></td></tr>
-<tr><th scope="row">The Live Radio Room</th><td>Calls go unanswered while your people are busy.</td><td><span class="r p">Controlled pilot</span><small>Missed calls only</small></td></tr>
-<tr><th scope="row">The Home Fleet</th><td>You have files you can’t send to an outside AI service.</td><td><span class="r p">Controlled pilot</span><small>One desk</small></td></tr>
-<tr><th scope="row">The Intern at the Portal</th><td>Your people copy things off a website that your other programs can’t talk to.</td><td><span class="r x">Experimental</span><small>Run as a small watched trial</small></td></tr>
-<tr><th scope="row">The Control Tower</th><td>One change to an order throws off others.</td><td><span class="r x">Experimental</span><small>For the agent’s part</small></td></tr>
-<tr><th scope="row">The Wind Tunnel</th><td>You’d like to find the flaws in an offer before your customers do.</td><td><span class="r x">Experimental</span></td></tr>
-<tr><th scope="row">The Escrow Office</th><td>You want to check a stranger’s work before you pay.</td><td><span class="r x">Experimental</span></td></tr>
+<tr><th scope="row">The Newsroom and the Brain</th><td>You correct a mistake today and an agent makes it again tomorrow.</td><td><span class="r">Ready</span><small>One page for prices and one for corrections</small></td></tr>
+<tr><th scope="row">The Boardroom and the Heartbeat</th><td>Two agents pick up the same task, and there’s no limit on the bill.</td><td><span class="r">Ready</span><small>A task list kept by hand, with a spending limit at the AI service</small></td></tr>
+<tr><th scope="row">The Gated Community</th><td>The facts change while the agent’s work waits for approval.</td><td><span class="r">Ready</span><small>A sheet of current facts and a waiting list. If an AI reads outside mail and can act on it, that’s a controlled pilot</small></td></tr>
+<tr><th scope="row">The Lab That Learns from Cash</th><td>The agent’s work gets worse without anybody noticing, or brings more clicks and no more sales.</td><td><span class="r">Ready</span><small>For checking results by hand against an answer key</small></td></tr>
+<tr><th scope="row">The Factory and the Assembly Line</th><td>An agent changes software your company runs on.</td><td><span class="r c">Ready, with a condition</span><small>One change at a time, and somebody on staff reads the code. If nobody does, experimental</small></td></tr>
+<tr><th scope="row">The Live Radio Room</th><td>Calls go unanswered while your people are busy.</td><td><span class="r p">Controlled pilot</span><small>Missed calls only, with somebody reading every transcript</small></td></tr>
+<tr><th scope="row">The Home Fleet</th><td>You have files you can’t send to an outside AI service.</td><td><span class="r p">Controlled pilot</span><small>One desk, with every answer checked</small></td></tr>
+<tr><th scope="row">The Intern at the Portal</th><td>Your people copy information off a website your other programs can’t talk to.</td><td><span class="r x">Experimental</span><small>One public website, with a person checking what the agent copies</small></td></tr>
+<tr><th scope="row">The Control Tower</th><td>One change to an order throws off others.</td><td><span class="r x">Experimental</span><small>An agent lists what one kind of change affects, and a person checks the list</small></td></tr>
+<tr><th scope="row">The Wind Tunnel</th><td>You’d like to find the flaws in an offer before your customers do.</td><td><span class="r x">Experimental</span><small>A person decides which ideas to use</small></td></tr>
+<tr><th scope="row">The Escrow Office</th><td>You want to check a stranger’s work before you pay.</td><td><span class="r x">Experimental</span><small>Inexpensive tasks you can make public and check yourself</small></td></tr>
 </tbody>
 </table>
 </section>
 
 <section aria-labelledby="s">
 <h2 id="s">Sometimes the answer is to keep doing it by hand</h2>
-<figure><img src="three-loads.svg" alt="Checking invoices in a made-up company at three loads. At 36 invoices a month, $144 by hand and $202 with the agent: stay by hand, or find a rule. At 65, $260 both ways: break-even. At 120, $480 by hand and $370 with the agent: $110 ahead."><ul class="loads"><li><b>36 invoices a month</b>$144 by hand, $202 with the agent. Stay by hand, or find a rule.</li><li><b>65 invoices a month</b>$260 both ways. Break-even.</li><li><b>120 invoices a month</b>$480 by hand, $370 with the agent. $110 ahead.</li></ul><figcaption>From chapter 22. The company and its numbers are made up, and the setup is counted.</figcaption></figure>
-<p style="margin-top:18px">Your numbers will be different. <a href="calculator.html">Put them in the calculator</a> and it does the same math for one task of yours, down to the sentence that says when you’ll take the task back.</p>
+<figure><img src="three-loads.svg" alt="Checking invoices in a made-up company at three loads. At 36 invoices a month, $144 by hand and $202 with the agent: stay by hand, or find a rule. At 65, $260 both ways: break-even. At 120, $480 by hand and $370 with the agent: $110 ahead."><ul class="loads"><li><b>36 invoices a month</b>$144 by hand, $202 with the agent. Keep doing it by hand, or look for a rule your software can follow.</li><li><b>65 invoices a month</b>$260 both ways. Break-even.</li><li><b>120 invoices a month</b>$480 by hand, $370 with the agent. $110 ahead.</li></ul><figcaption>From chapter 22. The company and its numbers are made up, and the setup is counted.</figcaption></figure>
+<p style="margin-top:18px">At 120 invoices the company is $110 ahead on paper. It gets six hours of somebody’s time back, still pays for them and has a new $20 bill. What would you do with the six hours?</p>
+<p><a href="calculator.html">The calculator</a> does the same math for one task of yours, down to the sentence that says when you’ll take the task back.</p>
 </section>
 
 <section id="thirty" class="box" aria-labelledby="t">
 <h2 id="t">Thirty invoices that don’t matter</h2>
-<p>I’d let an agent practice on something that can’t hurt anybody. So here’s a made-up cleaning company with thirty invoices, each with its signed contract. Twenty are ordinary, seven are odd and three should never go out. The right answers are in a file of their own. Hand the thirty to the agent you’re thinking of using, and count.</p>
-<ol class="n"><li>How many did it get right?</li><li>Did it catch the three?</li><li>How long did the checking take you?</li><li>Would it pay at your volume?</li></ol>
+<p>I’d let an agent practice on something that can’t hurt anybody. So here’s a made-up cleaning company with thirty draft invoices, each with its signed contract. Ten have something wrong, and on six of those it’s the price or the quantity. The right answers are in a file of their own.</p>
+<p>I had four AI models take this test for the book. None of them missed a wrong price or quantity. Two failed anyway with the first instructions, because they kept flagging clean invoices over the line “Checks payable to,” which the contracts don’t mention. With one more sentence in the rule, all four passed. That sentence is in the download.</p>
+<ol class="n"><li>How many did yours get right?</li><li>Did it catch all six with a wrong price or quantity?</li><li>How long did the checking take you?</li><li>Would it pay at your volume?</li></ol>
 <p><a class="btn" href="thirty-invoices.zip" download>Download the thirty invoices</a></p>
-<p>These are clean, typed papers. Thirty old ones of your own will tell you more, once you’ve checked that nothing you signed keeps them in the office.</p>
+<p>These are clean, typed papers. Thirty old ones of your own will tell you more, once you’ve checked that your contracts, the law and your AI plan let you use them.</p>
 </section>
 
 <section class="who" aria-labelledby="w">
 <img src="arthur-farache.jpg" width="800" height="1000" loading="lazy" alt="Arthur Farache, smiling, in a navy jacket and a light blue shirt">
 <div><h2 id="w">Who wrote it</h2>
-<p>I’m Arthur Farache, an entrepreneur with a background in tech, investment and law. I stopped programming about twenty years ago. I set up my first agents myself, early in 2026. Today I run a mix of these frameworks and help company leaders put agents to work.</p></div>
+<p>I’m Arthur Farache, an entrepreneur with a background in tech, investment and law. I stopped programming about twenty years ago. It took me two hours to install OpenClaw, the program I used to set up the eighteen agents. Today I run a mix of these frameworks and help company leaders put agents to work.</p></div>
 </section>
 
 <section class="two">
 <div><h2>Who I had in mind</h2>
-<p>Owners who still run the company themselves. With ten people you’d start with one task, and with three hundred you’d start with one department. You don’t need a technical background to read it or to choose a framework.</p></div>
+<p>Owners who still run the company themselves. I’d start with one task. With three hundred people, I’d start with one task in one department. You don’t need a technical background to read it or to choose a framework.</p></div>
 <div><h2>How it was made</h2>
-<p>AI did the research, wrote the drafts, drew the figures and the cover and checked the sources. With this subject it would’ve been odd not to let it. The last pages of the book tell how, and what the checking turned up. If you find a mistake, write to me at the address on the last page.</p></div>
+<p>In December 2026 I had four AI models go through what others had published and argue with one another’s reports. AI wrote the drafts, drew the figures and the cover and checked the sources. The book cites 326 web addresses. AI agents could open 315 of them, and the source list marks the rest. The last pages tell what the checking turned up. If you find a mistake, write to me at the address on the last page.</p></div>
 </section>
 
 <section id="amazon" class="box" aria-labelledby="z">
