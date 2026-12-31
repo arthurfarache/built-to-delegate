@@ -57,10 +57,11 @@ figcaption{font-size:15px;color:var(--mute);margin-top:12px}
 .loads b{display:block}
 .n{margin:4px 0 18px;padding-left:1.3em;font-weight:600;line-height:1.55}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.who{display:grid;grid-template-columns:300px minmax(0,1fr);gap:44px;align-items:center}.who img{width:100%;height:auto;display:block}.who p{font-size:20px;margin:0}
 .box{background:var(--soft);border:1px solid var(--line);padding:26px 26px 14px}
 footer{margin-top:64px;border-top:2px solid var(--ink);padding-top:14px;font-size:15px;color:var(--mute)}
-@media (max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr);gap:30px}.hero img{justify-self:start;max-width:260px;order:-1}.q{grid-template-columns:1fr 1fr}section{margin-top:52px}}
-@media (max-width:560px){figure img{display:none}.loads{display:block}body{font-size:17px}.q{grid-template-columns:1fr}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}tr{display:block;border-top:1px solid var(--line);padding:12px 0}tbody th,td,td:last-child{display:block;border:0;padding:0 0 4px;width:auto}.box{padding:18px 18px 8px}}
+@media (max-width:820px){.who{grid-template-columns:200px minmax(0,1fr);gap:26px}.who p{font-size:18px}.hero,.two{grid-template-columns:minmax(0,1fr);gap:30px}.hero img{justify-self:start;max-width:260px;order:-1}.q{grid-template-columns:1fr 1fr}section{margin-top:52px}}
+@media (max-width:560px){.who{grid-template-columns:minmax(0,1fr);gap:20px}.who img{max-width:240px}figure img{display:none}.loads{display:block}body{font-size:17px}.q{grid-template-columns:1fr}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}tr{display:block;border-top:1px solid var(--line);padding:12px 0}tbody th,td,td:last-child{display:block;border:0;padding:0 0 4px;width:auto}.box{padding:18px 18px 8px}}
 </style>
 </head>
 <body>
@@ -123,18 +124,22 @@ footer{margin-top:64px;border-top:2px solid var(--ink);padding-top:14px;font-siz
 <p>These are clean, typed papers. Thirty old ones of your own will tell you more, once you’ve checked that nothing you signed keeps them in the office.</p>
 </section>
 
-<section class="two">
-<div><h2>Who I had in mind</h2>
-<p>Owners who still run the company themselves. With ten people you’d start with one task, and with three hundred you’d start with one department. You don’t need a technical background to read it or to choose a framework.</p></div>
-<div><h2>Who wrote it</h2>
+<section class="who" aria-labelledby="w">
+<img src="arthur-farache.jpg" width="800" height="1000" loading="lazy" alt="Arthur Farache, smiling, in a navy jacket and a light blue shirt">
+<div><h2 id="w">Who wrote it</h2>
 <p>I’m Arthur Farache, an entrepreneur with a background in tech, investment and law. I stopped programming about twenty years ago. I set up my first agents myself, early in 2026. Today I run a mix of these frameworks and help company leaders put agents to work.</p></div>
 </section>
 
 <section class="two">
+<div><h2>Who I had in mind</h2>
+<p>Owners who still run the company themselves. With ten people you’d start with one task, and with three hundred you’d start with one department. You don’t need a technical background to read it or to choose a framework.</p></div>
 <div><h2>How it was made</h2>
 <p>AI did the research, wrote the drafts, drew the figures and the cover and checked the sources. With this subject it would’ve been odd not to let it. The last pages of the book tell how, and what the checking turned up. If you find a mistake, write to me at the address on the last page.</p></div>
-<div id="amazon"><h2>Paperback and Kindle, on Amazon</h2>
-<p>Both are due out in January 2027. The paperback is in color, 362 pages.</p></div>
+</section>
+
+<section id="amazon" class="box" aria-labelledby="z">
+<h2 id="z">Paperback and Kindle, on Amazon</h2>
+<p>Both are due out in January 2027. The paperback is in color, 362 pages.</p>
 </section>
 </main>
 <footer><p>Built to Delegate: 11 Frameworks to Run a Company with AI Agents. Nothing on this page is legal, tax or investment advice.</p></footer>
