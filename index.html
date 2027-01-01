@@ -46,14 +46,8 @@ section{margin-top:64px}
 table{border-collapse:collapse;width:100%;font-size:16.5px;line-height:1.42}
 th,td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-top:1px solid var(--line)}
 thead th{border-top:0;border-bottom:2px solid var(--ink);font-size:14px}
-tbody th{font-weight:600;width:31%}
-td:last-child,th:last-child{padding-right:0;width:30%}
-.r{display:inline-block;font-weight:600}
-.r::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;background:var(--deep);vertical-align:0}
-.r.p::before{background:var(--teal);box-shadow:inset 0 0 0 3px var(--paper),0 0 0 2px var(--deep)}
-.r.c::before{background:linear-gradient(90deg,var(--deep) 50%,transparent 50%);box-shadow:inset 0 0 0 2px var(--deep)}
-.r.x::before{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
-.r+small{display:block;font-size:15px;color:var(--mute);padding-left:19px}
+tbody th{font-weight:600;width:36%}
+td:last-child,th:last-child{padding-right:0}
 .tree{margin:34px 0 0}.tree img{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
 .leg{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px;font-weight:600}
 .leg li::before{content:"";display:inline-block;width:15px;height:15px;border-radius:50%;margin-right:10px;vertical-align:-2px;background:var(--red)}
@@ -93,21 +87,21 @@ footer{margin-top:64px;border-top:2px solid var(--ink);padding-top:14px;font-siz
 
 <section id="eleven" aria-labelledby="r">
 <h2 id="r">The eleven frameworks</h2>
-<p>A framework spells out how people and agents divide the work, who checks what and who can stop it while there’s still time. You can start small with some of them today. Others are still experiments. The label says how ready each one is for a small start. The ratings are my judgment as of December 2026.</p>
+<p>A framework spells out how people and agents divide the work, who checks what and who can stop it while there’s still time.</p>
 <table>
-<thead><tr><th scope="col">Framework</th><th scope="col">What it could make possible</th><th scope="col">Where to start</th></tr></thead>
+<thead><tr><th scope="col">Framework</th><th scope="col">What it could make possible</th></tr></thead>
 <tbody>
-<tr><th scope="row">The Newsroom and the Brain</th><td>You correct something once, and every agent can work from the correction.</td><td><span class="r">Ready</span><small>One page for prices and one for corrections</small></td></tr>
-<tr><th scope="row">The Boardroom and the Heartbeat</th><td>Agents go after the goals you set, with one name on every task and a budget only a person can raise.</td><td><span class="r">Ready</span><small>A task list kept by hand, with a spending limit at the AI service</small></td></tr>
-<tr><th scope="row">The Gated Community</th><td>Agents read what comes in from outside without taking orders from it, and check the facts again before they act.</td><td><span class="r">Ready</span><small>A sheet of current facts and a waiting list. If an AI reads outside mail and can act on it, that’s a controlled pilot</small></td></tr>
-<tr><th scope="row">The Lab That Learns from Cash</th><td>You can tell whether the agents are getting better, from real cases and from the money you kept.</td><td><span class="r">Ready</span><small>For checking results by hand against an answer key</small></td></tr>
-<tr><th scope="row">The Factory and the Assembly Line</th><td>Agents change the software your company runs on, and nothing goes live without an inspection.</td><td><span class="r c">Ready, with a condition</span><small>One change at a time, and somebody on staff reads the code. If nobody does, experimental</small></td></tr>
-<tr><th scope="row">The Live Radio Room</th><td>An agent answers the calls your people would miss, and a person takes over when it matters.</td><td><span class="r p">Controlled pilot</span><small>Missed calls only, with somebody reading every transcript</small></td></tr>
-<tr><th scope="row">The Home Fleet</th><td>AI works on the records that can’t leave your building.</td><td><span class="r p">Controlled pilot</span><small>One desk, with every answer checked</small></td></tr>
-<tr><th scope="row">The Intern at the Portal</th><td>An agent looks things up on websites your own software can’t connect to.</td><td><span class="r x">Experimental</span><small>One public website, with a person checking what the agent copies</small></td></tr>
-<tr><th scope="row">The Control Tower</th><td>You see what one change will touch before anybody makes it.</td><td><span class="r x">Experimental</span><small>An agent lists what one kind of change affects, and a person checks the list</small></td></tr>
-<tr><th scope="row">The Wind Tunnel</th><td>You try an offer on simulated customers before the real ones see it.</td><td><span class="r x">Experimental</span><small>A person decides which ideas to use</small></td></tr>
-<tr><th scope="row">The Escrow Office</th><td>You bring in somebody else’s agent for one task and pay once the work checks out.</td><td><span class="r x">Experimental</span><small>Inexpensive tasks you can make public and check yourself</small></td></tr>
+<tr><th scope="row">The Newsroom and the Brain</th><td>You correct something once, and every agent can work from the correction.</td></tr>
+<tr><th scope="row">The Boardroom and the Heartbeat</th><td>Agents go after the goals you set, with one name on every task and a budget only a person can raise.</td></tr>
+<tr><th scope="row">The Gated Community</th><td>Agents read what comes in from outside without taking orders from it, and check the facts again before they act.</td></tr>
+<tr><th scope="row">The Lab That Learns from Cash</th><td>You can tell whether the agents are getting better, from real cases and from the money you kept.</td></tr>
+<tr><th scope="row">The Factory and the Assembly Line</th><td>Agents change the software your company runs on, and nothing goes live without an inspection.</td></tr>
+<tr><th scope="row">The Live Radio Room</th><td>An agent answers the calls your people would miss, and a person takes over when it matters.</td></tr>
+<tr><th scope="row">The Home Fleet</th><td>AI works on the records that can’t leave your building.</td></tr>
+<tr><th scope="row">The Intern at the Portal</th><td>An agent looks things up on websites your own software can’t connect to.</td></tr>
+<tr><th scope="row">The Control Tower</th><td>You see what one change will touch before anybody makes it.</td></tr>
+<tr><th scope="row">The Wind Tunnel</th><td>You try an offer on simulated customers before the real ones see it.</td></tr>
+<tr><th scope="row">The Escrow Office</th><td>You bring in somebody else’s agent for one task and pay once the work checks out.</td></tr>
 </tbody>
 </table>
 </section>
