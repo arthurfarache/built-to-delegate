@@ -57,11 +57,10 @@ td:last-child,th:last-child{padding-right:0;width:30%}
 figcaption{font-size:15px;color:var(--mute);margin-top:12px;text-align:center}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px}.pair .box{display:flex;flex-direction:column;align-items:flex-start}.pair .btn{margin:auto 0 14px}
 h3{font:700 26px/1.15 "Bodoni 72","Bodoni Moda","Bodoni MT",Didot,Georgia,serif;margin:0 0 12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:44px}
 .who{display:grid;grid-template-columns:300px minmax(0,1fr);gap:44px;align-items:center}.who img{width:100%;height:auto;display:block}.who p{font-size:20px;margin:0}
 .box{background:var(--soft);border:1px solid var(--line);padding:26px 26px 14px}
 footer{margin-top:64px;border-top:2px solid var(--ink);padding-top:14px;font-size:15px;color:var(--mute)}
-@media (max-width:820px){.who{grid-template-columns:200px minmax(0,1fr);gap:26px}.who p{font-size:18px}.hero,.two,.pair{grid-template-columns:minmax(0,1fr);gap:30px}.hero img{justify-self:start;max-width:260px;order:-1}.q{grid-template-columns:1fr 1fr}section{margin-top:52px}}
+@media (max-width:820px){.who{grid-template-columns:200px minmax(0,1fr);gap:26px}.who p{font-size:18px}.hero,.pair{grid-template-columns:minmax(0,1fr);gap:30px}.hero img{justify-self:start;max-width:260px;order:-1}.q{grid-template-columns:1fr 1fr}section{margin-top:52px}}
 @media (max-width:560px){.who{grid-template-columns:minmax(0,1fr);gap:20px}.who img{max-width:240px}body{font-size:17px}.q{grid-template-columns:1fr}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}tr{display:block;border-top:1px solid var(--line);padding:12px 0}tbody th,td,td:last-child{display:block;border:0;padding:0 0 4px;width:auto}.box{padding:18px 18px 8px}}
 </style>
 </head>
@@ -136,15 +135,13 @@ footer{margin-top:64px;border-top:2px solid var(--ink);padding-top:14px;font-siz
 
 <section class="who" aria-labelledby="w">
 <img src="arthur-farache.jpg" width="800" height="1000" loading="lazy" alt="Arthur Farache, smiling, in a navy jacket and a light blue shirt">
-<div><h2 id="w">Who wrote it</h2>
+<div><h2 id="w">About the author</h2>
 <p>I’m Arthur Farache, an entrepreneur with a background in tech, investment and law. There’s plenty written about how to build an agent. What I wanted to understand was how to build a company with people and agents working together. Today I run a mix of these frameworks.</p></div>
 </section>
 
-<section class="two">
-<div><h2>Who I had in mind</h2>
-<p>Owners and the people who run companies with them. With ten people, I’d start with one task. With three hundred, I’d start with one task in one department. You don’t need a technical background to read it or to choose a framework.</p></div>
-<div><h2>How it was made</h2>
-<p>I did the research with AI. In December 2026 I had four models go through what others had published and pick apart one another’s reports. AI wrote the drafts, drew the figures, designed the cover and checked the sources. The book cites 326 web addresses. AI agents could open 315 of them, and the source list marks the rest. If you find a mistake, write to me at the address on the last page.</p></div>
+<section aria-labelledby="h">
+<h2 id="h">Who I had in mind</h2>
+<p>Owners and the people who run companies with them. With ten people, I’d start with one task. With three hundred, I’d start with one task in one department. You don’t need a technical background to read it or to choose a framework.</p>
 </section>
 
 <section id="amazon" class="box" aria-labelledby="z">
