@@ -58,6 +58,14 @@ figcaption{font-size:15px;color:var(--mute);margin-top:12px;text-align:center}
 h3{font:700 26px/1.15 "Bodoni 72","Bodoni Moda","Bodoni MT",Didot,Georgia,serif;margin:0 0 12px}
 .who{display:grid;grid-template-columns:300px minmax(0,1fr);gap:44px;align-items:center}.who img{width:100%;height:auto;display:block}.who p{font-size:20px;margin:0}
 .box{background:var(--soft);border:1px solid var(--line);padding:26px 26px 14px}
+.list{max-width:600px;margin:4px 0 6px}.hero .list{margin-top:22px}.hero .list+.btns{margin-top:20px}
+.list label{display:block;font-weight:600;line-height:1.4;margin-bottom:12px}
+.list .row{display:flex;flex-wrap:wrap;gap:10px}
+.list input[type=email]{flex:1 1 230px;min-width:0;font:inherit;font-size:17px;line-height:1.2;padding:13px 14px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink)}
+.list .btn{font-family:inherit}
+.list .fine,.hero .list .fine{font-size:15px;line-height:1.45;color:var(--mute);margin:12px 0 0;max-width:56ch}
+.list .done,.hero .list .done{font-size:18px;font-weight:600;margin:0}
+.list .err,.hero .list .err{color:var(--ink);font-weight:600}.list .btn{cursor:pointer}.list .btn[disabled]{opacity:.6;cursor:default}
 footer{margin-top:64px;border-top:2px solid var(--ink);padding-top:14px;font-size:15px;color:var(--mute)}
 @media (max-width:820px){.who{grid-template-columns:200px minmax(0,1fr);gap:26px}.who p{font-size:18px}.hero,.pair{grid-template-columns:minmax(0,1fr);gap:30px}.hero img{justify-self:start;max-width:300px;order:-1}.q{grid-template-columns:1fr 1fr}section{margin-top:52px}}
 @media (max-width:560px){.who{grid-template-columns:minmax(0,1fr);gap:20px}.who img{max-width:240px}body{font-size:17px}.q{grid-template-columns:1fr}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}tr{display:block;border-top:1px solid var(--line);padding:12px 0}tbody th,td,td:last-child{display:block;border:0;padding:0 0 4px;width:auto}.box{padding:18px 18px 8px}}
@@ -72,7 +80,12 @@ footer{margin-top:64px;border-top:2px solid var(--ink);padding-top:14px;font-siz
 <h1>Run the company you’d start today.</h1>
 <p>If I were starting a company today, I’d put AI agents on the org chart from day one. What interests me more is how to get there with a company you’ve spent years building.</p>
 <p style="margin-top:0">For two years I’ve been trying to do that with mine. I gathered and documented examples of how people and agents already work together, from Anthropic to startups almost nobody’s heard of, and decided to share them. <i>Built to Delegate</i> has eleven frameworks for running a company with both.</p>
-<div class="btns"><a class="btn k" href="#amazon">Due on Amazon in January</a><a class="btn" href="#eleven">See the eleven frameworks</a></div>
+<form class="list" action="https://docs.google.com/forms/d/e/1FAIpQLScz3qdV5_pWfrFtsnhznUtPgLLc4RZ-AOwiLQC_N7QeeeKdfg/formResponse" method="post" target="_blank">
+<label for="e1">It’s due on Amazon in January, in paperback and on Kindle. Leave your email and I’ll write to you when it’s out.</label>
+<div class="row"><input id="e1" type="email" name="emailAddress" required autocomplete="email" placeholder="you@company.com"><button class="btn k" type="submit">Tell me when it’s out</button></div>
+<p class="fine">One email when it’s out. After that, only when I publish another book. I keep the list in a Google Sheet. To leave it, reply to one of those emails and I’ll take you off.</p>
+</form>
+<div class="btns"><a class="btn" href="#eleven">See the eleven frameworks</a></div>
 </div>
 <img src="book.webp" width="1000" height="1396" alt="An angled view of the paperback of Built to Delegate: 11 Frameworks to Run a Company with AI Agents, by Arthur Farache">
 </div>
@@ -147,9 +160,15 @@ footer{margin-top:64px;border-top:2px solid var(--ink);padding-top:14px;font-siz
 <section id="amazon" class="box" aria-labelledby="z">
 <h2 id="z">Paperback and Kindle, on Amazon</h2>
 <p>Both are due out in January 2027. The paperback is in color, 360 pages.</p>
+<form class="list" action="https://docs.google.com/forms/d/e/1FAIpQLScz3qdV5_pWfrFtsnhznUtPgLLc4RZ-AOwiLQC_N7QeeeKdfg/formResponse" method="post" target="_blank">
+<label for="e2">Leave your email and I’ll write to you when the book is out.</label>
+<div class="row"><input id="e2" type="email" name="emailAddress" required autocomplete="email" placeholder="you@company.com"><button class="btn k" type="submit">Tell me when it’s out</button></div>
+<p class="fine">One email when it’s out. After that, only when I publish another book. I keep the list in a Google Sheet. To leave it, reply to one of those emails and I’ll take you off.</p>
+</form>
 </section>
 </main>
 <footer><p>Built to Delegate: 11 Frameworks to Run a Company with AI Agents. Nothing on this page is legal, tax or investment advice.</p></footer>
 </div>
+<script>document.querySelectorAll("form.list").forEach(function(f){f.addEventListener("submit",function(e){if(!window.fetch||!window.URLSearchParams||!window.FormData)return;e.preventDefault();var b=f.querySelector("button");b.disabled=true;fetch(f.action,{method:"POST",mode:"no-cors",body:new URLSearchParams(new FormData(f))}).then(function(){document.querySelectorAll("form.list").forEach(function(g){g.innerHTML='<p class="done" role="status">Thank you. You’re on the list.</p>'})},function(){b.disabled=false;var m=f.querySelector(".err");if(!m){m=document.createElement("p");m.className="fine err";m.setAttribute("role","alert");f.appendChild(m)}m.textContent="That didn’t go through. Please try again."})})})</script>
 </body>
 </html>
